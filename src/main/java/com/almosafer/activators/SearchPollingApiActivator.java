@@ -19,7 +19,7 @@ public class SearchPollingApiActivator extends BaseApiActivator {
     void init() {
         asyncSearchApiActivator = new AsyncSearchApiActivator();
         Map<String, String> headerMap = new HashMap<>();
-        headerMap.put("Content-Type", "application/json");
+        headerMap.put(CONTENT_TYPE, "application/json");
         headerMap.put(TOKEN, "skdjfh73273$7268u2j89s");
         setHeaders(headerMap);
     }

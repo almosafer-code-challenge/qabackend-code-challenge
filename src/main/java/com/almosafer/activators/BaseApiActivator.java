@@ -77,6 +77,36 @@ public class BaseApiActivator {
         System.out.println("Response Code: " + response.statusCode() + "\n" + response.asString());
     }
 
+    // Asserting value of full string
+    public void assertFieldEquals(Response response, String jsonPath, String expectedValue) {
+        // Extract the field value from the JSON response
+        String actualValue = response.getBody().jsonPath().getString(jsonPath);
+
+        // Assert that the value exactly matches the expected value
+        Assertions.assertEquals(expectedValue, actualValue);
+        System.out.println("Expected:" + expectedValue + " Actual:" + actualValue);
+    }
+
+    // Asserts any Json path is not null
+    public void assertFieldNotNull(Response response, String jsonPath) {
+        // Extract the field value from the JSON response
+        Object actualValue = response.getBody().jsonPath().get(jsonPath);
+        Assertions.assertNotNull(actualValue);
+        System.out.println("Field is not null");
+    }
+
+
+    // Compares Strings: the actual with the expected for any part of the response body ( Partial )
+    public void assertPartialValue(Response response, String jsonPath, String expectedSubstring) {
+        // Extract the field value from the JSON response
+        String actualValue = response.getBody().jsonPath().getString(jsonPath);
+
+        // Assert that the value contains the expected substring
+        Assertions.assertTrue(actualValue.contains(expectedSubstring));
+        System.out.println("partial value is found in the response");
+    }
+
+
 
     private String getDefaultBaseUrl() {
         Properties props = new Properties();
@@ -92,7 +122,7 @@ public class BaseApiActivator {
     }
 
     public void assertThatStatusCodeEquals(Response response, int expectedStatusCode) {
-        Assertions.assertEquals(expectedStatusCode, response.getStatusCode(), "The Status code of the Response is different than expected");
+        Assertions.assertEquals(expectedStatusCode, response.getStatusCode(), "The code of the Response is different than expected");
     }
 
     public String convertPojoToString(Object requestPojo) {

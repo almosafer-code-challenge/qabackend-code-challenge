@@ -8,5 +8,6 @@ public class ApiConstants {
     public static String TOKEN = "token";
     public static String SID = "sId";
     public static String SEARCH_STATUS = "searchStatus";
+    public static String CONTENT_TYPE = "contentType";
 
 }
